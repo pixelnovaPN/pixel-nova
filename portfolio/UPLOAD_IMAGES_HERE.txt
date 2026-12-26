@@ -1,0 +1,2 @@
+Upload your thumbnail images here.
+Supported formats: JPG, PNG, WEBP and GIF.

@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{--bg:#09090f;--panel:#12121d;--panel2:#191827;--text:#f7f5ff;--muted:#aaa6bb;--purple:#a78bfa;--pink:#d7a5ff;--line:#292638}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#21143b 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,90%);margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);gap:18px}
+.brand{font:700 1.35rem 'Space Grotesk';letter-spacing:-.7px;white-space:nowrap}
+.brand span{color:var(--purple)}
+.links{display:flex;gap:23px;align-items:center;font-size:.92rem;color:#d8d4e5}
+.links a:hover,.links a.active{color:var(--pink)}
+.links .contact-link{background:linear-gradient(110deg,#8b5cf6,#c084fc);padding:10px 17px;border-radius:9px;color:white!important;font-weight:700;box-shadow:0 5px 22px #8b5cf644}
+.hero{padding:100px 0 85px;max-width:850px}
+.eyebrow{color:var(--pink);text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:700}
+.hero h1{font:700 clamp(2.7rem,7vw,5.7rem)/1.03 'Space Grotesk';letter-spacing:-3px;margin:18px 0}
+.gradient{background:linear-gradient(100deg,#fff 10%,#c4a7ff 55%,#e5b7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.1rem;max-width:650px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 21px;border-radius:9px;background:linear-gradient(110deg,#8b5cf6,#c084fc);color:white;font-weight:700;border:1px solid transparent}
+.btn.secondary{background:transparent;border-color:#51466c;color:#eee8ff}
+.section{padding:65px 0}
+.section h2,.page-title{font:700 clamp(2rem,4vw,3.2rem)/1.1 'Space Grotesk';letter-spacing:-1.4px;margin:8px 0 15px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.tile,.price-card,.info-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px}
+.tile .number{font:700 2rem 'Space Grotesk';color:var(--purple)}
+.tile h3{margin:8px 0}
+.page-head{padding:70px 0 35px}
+.price{font:700 2.5rem 'Space Grotesk';margin:15px 0}
+.price small{font:400 .95rem 'DM Sans';color:var(--muted)}
+ul.clean{padding-left:19px;color:var(--muted)}
+ul.clean li{margin:8px 0}
+.contact-line{display:block;padding:15px 0;border-bottom:1px solid var(--line);color:#e8ddff}
+.footer{border-top:1px solid var(--line);padding:28px 0;margin-top:55px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.note{border:1px dashed #574477;padding:16px;border-radius:12px;color:var(--muted);margin-top:20px}
+.tag{display:inline-block;color:#d7c3ff;background:#281b40;border:1px solid #49366a;padding:5px 10px;border-radius:99px;font-size:.78rem}
+.page-intro{max-width:700px}
+.cta{background:linear-gradient(120deg,#21143b,#151321);border:1px solid #473568;border-radius:18px;padding:32px;margin-top:35px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.portfolio-item{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.portfolio-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#171525}
+.portfolio-item .caption{padding:12px 15px;color:#e7defa;font-size:.9rem;overflow-wrap:anywhere}
+.status{color:var(--muted);font-size:.9rem;margin-top:14px}
+@media(max-width:700px){
+.nav{align-items:center;flex-wrap:wrap}
+.links{gap:10px;font-size:.78rem;flex-wrap:wrap;justify-content:flex-end}
+.links .contact-link{padding:8px 12px}
+.brand{font-size:1.1rem}
+.hero{padding:75px 0 55px}
+.hero h1{letter-spacing:-1.8px}
+.grid,.portfolio-grid{grid-template-columns:1fr}
+.section{padding:48px 0}
+.tile,.price-card,.info-card{padding:20px}
+}

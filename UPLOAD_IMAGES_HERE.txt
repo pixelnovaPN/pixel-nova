@@ -1,0 +1,5 @@
+Upload your thumbnail image files into this folder.
+Supported formats: JPG, JPEG, PNG, WEBP and GIF.
+The Portfolio page reads this folder automatically from the public GitHub repository.
+Use clear file names, e.g. gaming-thumbnail-01.jpg.
+You do not need to edit portfolio.html when adding new images.

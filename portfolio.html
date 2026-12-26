@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals."><title>Portfolio | Pixel Nova</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="wrap"><nav class="nav"><a class="brand" href="index.html">PIXEL <span>NOVA.</span></a><div class="links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="contact-link" href="contact.html">Contact ↗</a></div></nav></header><main class="wrap"><section class="page-head page-intro"><span class="eyebrow">LATEST CREATIVE WORK</span><h1 class="page-title">Portfolio<span class="gradient">.</span></h1><p class="lead">Fresh thumbnail designs from Pixel Nova. This gallery automatically loads images uploaded to our public GitHub portfolio folder.</p><div class="status" id="gallery-status">Loading latest designs…</div></section><section class="section"><div class="portfolio-grid" id="portfolio-grid"></div><div class="note">New work appears here automatically after you upload image files (JPG, JPEG, PNG or WEBP) into the <b>portfolio</b> folder of the Pixel Nova GitHub repository. No HTML editing needed.</div></section></main><script>
+const owner = "pixelnovapn";
+const repo = "pixel-nova";
+const folder = "portfolio";
+const api = `https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
+const grid = document.getElementById("portfolio-grid");
+const status = document.getElementById("gallery-status");
+fetch(api, {headers: {"Accept":"application/vnd.github+json"}})
+ .then(r => { if(!r.ok) throw new Error("Could not load portfolio images"); return r.json(); })
+ .then(files => {
+   const images = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
+   if(!images.length){ status.textContent = "No designs uploaded yet. Check back soon."; return; }
+   status.textContent = `${images.length} design${images.length===1?"":"s"} in the gallery`;
+   images.forEach((file, i) => {
+     const card = document.createElement("article");
+     card.className = "portfolio-item";
+     const img = document.createElement("img");
+     img.src = file.download_url; img.alt = "Pixel Nova thumbnail design " + (i+1); img.loading = "lazy";
+     const caption = document.createElement("div"); caption.className = "caption";
+     caption.textContent = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+     card.append(img, caption); grid.append(card);
+   });
+ })
+ .catch(() => { status.textContent = "Gallery could not load right now. Please refresh later."; });
+</script><footer class="wrap footer"><span>© 2026 Pixel Nova. All rights reserved.</span><span>Designed to make your content stand out.</span></footer></body></html>

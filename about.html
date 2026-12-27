@@ -3,84 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals.">
-  <title>About Pixel Nova | Pixel Nova</title>
+  <meta name="description" content="About Pixel Nova — A creative YouTube thumbnail design studio.">
+  <title>Studio — pixel nova.</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-  <div class="cosmos-sparks" aria-hidden="true">
-    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
-    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
-  </div>
-
   <header class="wrap">
     <nav class="nav">
-      <a class="brand" href="index.html">PIXEL <span>NOVA.</span></a>
+      <a class="brand" href="index.html">pixel nova<span>.</span></a>
       <div class="links">
         <a href="index.html">Home</a>
-        <a href="portfolio.html">Portfolio</a>
+        <a href="portfolio.html">Work</a>
         <a href="pricing.html">Pricing</a>
-        <a class="active" href="about.html">About</a>
-        <a class="contact-link" href="contact.html">Contact ↗</a>
+        <a class="active" href="about.html">Studio</a>
+        <a class="contact-pill" href="contact.html">Contact ↗</a>
       </div>
     </nav>
   </header>
 
   <main class="wrap">
-    <section class="page-head page-intro">
-      <span class="eyebrow">ABOUT THE BRAND</span>
-      <h1 class="page-title">Small details.<br><span class="gradient">Big impact.</span></h1>
-      <p class="lead">Pixel Nova is a creative thumbnail design brand focused on helping YouTube creators present their videos with clarity, personality, and visual punch.</p>
+    <section class="studio-hero" style="padding-bottom: 24px;">
+      <span class="section-label">THE STUDIO</span>
+      <h1 class="display-title" style="font-size: clamp(2.4rem, 6vw, 4.8rem);">
+        SMALL DETAILS<span class="underscore-accent">.</span><br>
+        <span class="pill-word">massive</span> IMPACT<span class="underscore-accent">.</span>
+      </h1>
+      <p class="hero-lead" style="margin-top: 18px;">
+        A great video deserves a great first impression. Pixel Nova exists to help creators turn strong ideas into impossible-to-ignore visuals.
+      </p>
     </section>
 
-    <section class="section" style="padding-top: 10px;">
-      <div class="grid">
-        <article class="tile">
-          <div class="number">01</div>
-          <h3>Our Approach</h3>
-          <p class="muted">Every thumbnail should tell a story at a glance. We focus on strong focal points, mobile readability, and a clear central curiosity hook.</p>
+    <section class="section" style="padding-top: 16px;">
+      <div class="grid-3">
+        <article class="studio-card">
+          <span class="service-num">01</span>
+          <h3 style="font: 700 1.3rem 'Syne', sans-serif; margin: 12px 0 8px;">Clarity First</h3>
+          <p class="muted" style="margin: 0;">Viewers scroll fast. Every layout is stripped of clutter so the main hook hits in under half a second.</p>
         </article>
-        <article class="tile">
-          <div class="number">02</div>
-          <h3>Our Focus</h3>
-          <p class="muted">Creator-friendly design tailored to the subject, pacing, and target audience of each individual video.</p>
+        <article class="studio-card">
+          <span class="service-num">02</span>
+          <h3 style="font: 700 1.3rem 'Syne', sans-serif; margin: 12px 0 8px;">Niche-Tailored</h3>
+          <p class="muted" style="margin: 0;">Whether you make self-improvement, tech, finance, or entertainment videos, the visual tone matches your audience.</p>
         </article>
-        <article class="tile">
-          <div class="number">03</div>
-          <h3>Our Promise</h3>
-          <p class="muted">A smooth collaborative process, fast communication, and transparent pricing that reflects the craft involved.</p>
+        <article class="studio-card">
+          <span class="service-num">03</span>
+          <h3 style="font: 700 1.3rem 'Syne', sans-serif; margin: 12px 0 8px;">Creator Speed</h3>
+          <p class="muted" style="margin: 0;">Clear communication, fast turnarounds, and honest pricing starting at ₹300 ($4) per thumbnail.</p>
         </article>
       </div>
     </section>
 
-    <section class="cta reveal">
-      <span class="eyebrow">READY TO COLLABORATE?</span>
-      <h2>Let's upgrade your channel visuals.</h2>
-      <p class="muted">Check out recent work in the portfolio or send over your next video concept.</p>
-      <div class="actions" style="margin-top: 16px;">
-        <a class="btn" href="contact.html">Get in touch ↗</a>
-        <a class="btn secondary" href="portfolio.html">See portfolio</a>
+    <section class="section reveal" style="padding-top: 20px;">
+      <div class="closing-cta">
+        <div>
+          <span class="section-label">NEXT STEP</span>
+          <h2 class="section-heading" style="margin-bottom: 6px;">Ready to upgrade your next upload?</h2>
+          <p class="muted" style="margin: 0;">Explore our recent work or send over your video idea today.</p>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a class="btn-lime" href="contact.html">Start a Project ↗</a>
+          <a class="btn-ghost" href="portfolio.html">View Work</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <span>© 2026 Pixel Nova. All rights reserved.</span>
-    <span>Designed to make your content stand out.</span>
+    <span>© 2026 pixel nova. All rights reserved.</span>
+    <span>Crafted for YouTube Creators Worldwide.</span>
   </footer>
 
   <script>
-    document.querySelectorAll('.tile').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
-      });
-    });
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>

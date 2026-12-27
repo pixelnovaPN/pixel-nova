@@ -1,1 +1,87 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals."><title>About Pixel Nova | Pixel Nova</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="wrap"><nav class="nav"><a class="brand" href="index.html">PIXEL <span>NOVA.</span></a><div class="links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="contact-link" href="contact.html">Contact ↗</a></div></nav></header><main class="wrap"><section class="page-head page-intro"><span class="eyebrow">ABOUT THE BRAND</span><h1 class="page-title">Small details.<br><span class="gradient">Big impact.</span></h1><p class="lead">Pixel Nova is a creative thumbnail design brand focused on helping creators present their videos with clarity, personality, and visual impact.</p></section><section class="section"><div class="grid"><article class="tile"><h3>Our approach</h3><p class="muted">Every thumbnail should tell a story at a glance. We focus on strong visuals, readable composition, and a clear central idea.</p></article><article class="tile"><h3>Our focus</h3><p class="muted">Creator-friendly design that fits the subject, audience, and tone of each video.</p></article><article class="tile"><h3>Our promise</h3><p class="muted">A collaborative process, clear communication, and pricing that reflects the work involved.</p></article></div></section></main><footer class="wrap footer"><span>© 2026 Pixel Nova. All rights reserved.</span><span>Designed to make your content stand out.</span></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals.">
+  <title>About Pixel Nova | Pixel Nova</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <div class="cosmos-sparks" aria-hidden="true">
+    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
+    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
+  </div>
+
+  <header class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">PIXEL <span>NOVA.</span></a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a class="active" href="about.html">About</a>
+        <a class="contact-link" href="contact.html">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head page-intro">
+      <span class="eyebrow">ABOUT THE BRAND</span>
+      <h1 class="page-title">Small details.<br><span class="gradient">Big impact.</span></h1>
+      <p class="lead">Pixel Nova is a creative thumbnail design brand focused on helping YouTube creators present their videos with clarity, personality, and visual punch.</p>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+      <div class="grid">
+        <article class="tile">
+          <div class="number">01</div>
+          <h3>Our Approach</h3>
+          <p class="muted">Every thumbnail should tell a story at a glance. We focus on strong focal points, mobile readability, and a clear central curiosity hook.</p>
+        </article>
+        <article class="tile">
+          <div class="number">02</div>
+          <h3>Our Focus</h3>
+          <p class="muted">Creator-friendly design tailored to the subject, pacing, and target audience of each individual video.</p>
+        </article>
+        <article class="tile">
+          <div class="number">03</div>
+          <h3>Our Promise</h3>
+          <p class="muted">A smooth collaborative process, fast communication, and transparent pricing that reflects the craft involved.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta reveal">
+      <span class="eyebrow">READY TO COLLABORATE?</span>
+      <h2>Let's upgrade your channel visuals.</h2>
+      <p class="muted">Check out recent work in the portfolio or send over your next video concept.</p>
+      <div class="actions" style="margin-top: 16px;">
+        <a class="btn" href="contact.html">Get in touch ↗</a>
+        <a class="btn secondary" href="portfolio.html">See portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© 2026 Pixel Nova. All rights reserved.</span>
+    <span>Designed to make your content stand out.</span>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tile').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

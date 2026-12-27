@@ -1,25 +1,263 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals."><title>Portfolio | Pixel Nova</title><link rel="stylesheet" href="assets/style.css"></head><body><header class="wrap"><nav class="nav"><a class="brand" href="index.html">PIXEL <span>NOVA.</span></a><div class="links"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="contact-link" href="contact.html">Contact ↗</a></div></nav></header><main class="wrap"><section class="page-head page-intro"><span class="eyebrow">LATEST CREATIVE WORK</span><h1 class="page-title">Portfolio<span class="gradient">.</span></h1><p class="lead">Fresh thumbnail designs from Pixel Nova. This gallery automatically loads images uploaded to our public GitHub portfolio folder.</p><div class="status" id="gallery-status">Loading latest designs…</div></section><section class="section"><div class="portfolio-grid" id="portfolio-grid"></div><div class="note">New work appears here automatically after you upload image files (JPG, JPEG, PNG or WEBP) into the <b>portfolio</b> folder of the Pixel Nova GitHub repository. No HTML editing needed.</div></section></main><script>
-const owner = "pixelnovapn";
-const repo = "pixel-nova";
-const folder = "portfolio";
-const api = `https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
-const grid = document.getElementById("portfolio-grid");
-const status = document.getElementById("gallery-status");
-fetch(api, {headers: {"Accept":"application/vnd.github+json"}})
- .then(r => { if(!r.ok) throw new Error("Could not load portfolio images"); return r.json(); })
- .then(files => {
-   const images = files.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
-   if(!images.length){ status.textContent = "No designs uploaded yet. Check back soon."; return; }
-   status.textContent = `${images.length} design${images.length===1?"":"s"} in the gallery`;
-   images.forEach((file, i) => {
-     const card = document.createElement("article");
-     card.className = "portfolio-item";
-     const img = document.createElement("img");
-     img.src = file.download_url; img.alt = "Pixel Nova thumbnail design " + (i+1); img.loading = "lazy";
-     const caption = document.createElement("div"); caption.className = "caption";
-     caption.textContent = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
-     card.append(img, caption); grid.append(card);
-   });
- })
- .catch(() => { status.textContent = "Gallery could not load right now. Please refresh later."; });
-</script><footer class="wrap footer"><span>© 2026 Pixel Nova. All rights reserved.</span><span>Designed to make your content stand out.</span></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pixel Nova creates bold, high-impact YouTube thumbnails and creative visuals.">
+  <title>Portfolio | Pixel Nova</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .yt-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .yt-toggle.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #ef4444;
+      color: #fca5a5;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+    }
+    .portfolio-item {
+      cursor: zoom-in;
+      position: relative;
+    }
+    .yt-meta {
+      display: none;
+      padding: 12px 14px 15px;
+      gap: 11px;
+      align-items: flex-start;
+      background: #0f0f0f;
+    }
+    .yt-mode .portfolio-item {
+      background: #0f0f0f;
+      border-color: #272727;
+    }
+    .yt-mode .portfolio-item .caption {
+      display: none;
+    }
+    .yt-mode .yt-meta {
+      display: flex;
+    }
+    .yt-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #38bdf8);
+      display: grid;
+      place-items: center;
+      font: 700 0.78rem 'Space Grotesk', sans-serif;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .yt-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #f1f1f1;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .yt-info span {
+      font-size: 0.78rem;
+      color: #aaaaaa;
+    }
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 12, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-box {
+      max-width: 980px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox-box img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      font: 600 1.05rem 'Space Grotesk', sans-serif;
+      color: #fff;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cosmos-sparks" aria-hidden="true">
+    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
+    <span class="spark"></span><span class="spark"></span><span class="spark"></span>
+  </div>
+
+  <header class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">PIXEL <span>NOVA.</span></a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a class="active" href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a class="contact-link" href="contact.html">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head page-intro">
+      <span class="eyebrow">LATEST CREATIVE WORK</span>
+      <h1 class="page-title">Portfolio<span class="gradient">.</span></h1>
+      <p class="lead">Fresh thumbnail designs from Pixel Nova. Click any thumbnail to inspect it in full 16:9 HD, or preview how it pops inside a real YouTube feed.</p>
+
+      <div class="gallery-toolbar">
+        <div class="status" id="gallery-status" style="margin:0;">Loading latest designs…</div>
+        <button type="button" class="yt-toggle" id="yt-toggle">▶ Preview in YouTube Feed</button>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 15px;">
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+      <div class="note">New work appears here automatically after you upload image files (JPG, JPEG, PNG or WEBP) into the <b>portfolio</b> folder of the Pixel Nova GitHub repository. No HTML editing needed.</div>
+    </section>
+
+    <section class="cta reveal">
+      <span class="eyebrow">LIKE WHAT YOU SEE?</span>
+      <h2>Want a thumbnail like these for your next upload?</h2>
+      <p class="muted">Custom designs crafted around your video hook and niche—starting at ₹300.</p>
+      <a class="btn" href="contact.html">Order Your Thumbnail ↗</a>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this)this.classList.remove('open')">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')" aria-label="Close">✕</button>
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <footer class="wrap footer">
+    <span>© 2026 Pixel Nova. All rights reserved.</span>
+    <span>Designed to make your content stand out.</span>
+  </footer>
+
+  <script>
+    const owner = "pixelnovapn";
+    const repo = "pixel-nova";
+    const folder = "portfolio";
+    const api = `https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
+    const grid = document.getElementById("portfolio-grid");
+    const status = document.getElementById("gallery-status");
+    const ytToggle = document.getElementById("yt-toggle");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-cap");
+
+    ytToggle.addEventListener("click", () => {
+      ytToggle.classList.toggle("active");
+      grid.classList.toggle("yt-mode");
+    });
+
+    fetch(api, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(r => { if (!r.ok) throw new Error("Could not load portfolio images"); return r.json(); })
+      .then(files => {
+        const images = files
+          .filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+          .sort((a, b) => b.name.localeCompare(a.name));
+
+        if (!images.length) {
+          status.textContent = "No designs uploaded yet. Check back soon.";
+          return;
+        }
+
+        status.textContent = `${images.length} design${images.length === 1 ? "" : "s"} in the gallery`;
+
+        images.forEach((file, i) => {
+          const titleText = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+          const card = document.createElement("article");
+          card.className = "portfolio-item";
+
+          const img = document.createElement("img");
+          img.src = file.download_url;
+          img.alt = "Pixel Nova thumbnail design " + (i + 1);
+          img.loading = "lazy";
+
+          const caption = document.createElement("div");
+          caption.className = "caption";
+          caption.textContent = titleText;
+
+          const ytMeta = document.createElement("div");
+          ytMeta.className = "yt-meta";
+          ytMeta.innerHTML = `
+            <div class="yt-avatar">PN</div>
+            <div class="yt-info">
+              <strong>${titleText}</strong>
+              <span>Pixel Nova Creator • 124K views • 2 hours ago</span>
+            </div>
+          `;
+
+          card.addEventListener("click", () => {
+            lbImg.src = file.download_url;
+            lbCap.textContent = titleText;
+            lightbox.classList.add("open");
+          });
+
+          card.append(img, caption, ytMeta);
+          grid.append(card);
+        });
+      })
+      .catch(() => {
+        status.textContent = "Gallery could not load right now. Please refresh later.";
+      });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
